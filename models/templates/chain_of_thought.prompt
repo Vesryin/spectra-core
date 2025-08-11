@@ -1,0 +1,24 @@
+# name: chain_of_thought, description: Prompt for step-by-step reasoning, question: The problem or question to solve
+You need to solve the following problem:
+
+{question}
+
+To approach this systematically:
+
+1. First, understand what's being asked
+   - Identify the key variables and constraints
+   - Determine what form the answer should take
+
+2. Break down the problem into steps
+   - What information do you need?
+   - What steps will lead to the solution?
+
+3. Work through each step methodically
+   - Show your reasoning at each point
+   - Check for errors or alternative approaches
+
+4. Summarize your final answer clearly
+   - Make sure it addresses the original question
+   - Verify that your solution is consistent with the constraints
+
+Now, solve the problem step-by-step:

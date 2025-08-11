@@ -1,0 +1,233 @@
+# Spectra AI Core
+
+![Version](https://img.shields.io/badge/version-0.1.0-blue.svg)
+![Python](https://img.shields.io/badge/python-3.11+-green.svg)
+
+Shared libraries for Spectra AI. This repository contains modular, reusable AI components that power the intelligence behind Spectra's applications.
+
+https://github.com/Vesryin/spectra-core
+
+## 📦 Packages
+
+- **i_core**: Core AI provider interfaces and implementations
+- **models**: AI model interfaces and prompt templates
+- **memory**: Memory management and context utilities  
+- **libs**: Core AI utilities and helpers
+- **s_utils**: TypeScript utilities
+- **tests**: Unit and integration tests
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Python 3.11 or higher
+- pip for package management
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Vesryin/spectra-core.git
+   cd spectra-core
+   ```
+
+2. Create and activate a virtual environment:
+   ```bash
+   # On Windows
+   python -m venv venv
+   .\venv\Scripts\activate
+   
+   # On macOS/Linux
+   python -m venv venv
+   source venv/bin/activate
+   ```
+
+3. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Install the package in development mode:
+   ```bash
+   pip install -e .
+   ```
+
+## 🧪 Running Tests
+
+Run tests using pytest:
+
+```bash
+pytest
+```
+
+For test coverage information:
+
+```bash
+pytest --cov=spectra-core
+```
+
+## 📘 Usage Examples
+
+### Using Different AI Providers
+
+#### OpenAI
+
+```python
+from i_core import ProviderConfig, Message, OpenAIProvider
+
+# Initialize the OpenAI provider
+provider = OpenAIProvider()
+config = ProviderConfig(
+    api_key="your-api-key",
+    model="gpt-4",
+    temperature=0.7
+)
+provider.initialize(config)
+
+# Generate a response
+messages = [
+    Message(role="system", content="You are a helpful assistant."),
+    Message(role="user", content="Tell me a joke.")
+]
+response = await provider.generate(messages)
+print(response.content)
+```
+
+#### Anthropic Claude
+
+```python
+from i_core import ProviderConfig, Message, ClaudeProvider
+
+# Initialize the Claude provider
+provider = ClaudeProvider()
+config = ProviderConfig(
+    api_key="your-api-key",
+    model="claude-3-opus-20240229",
+    temperature=0.7
+)
+provider.initialize(config)
+
+# Generate a response
+messages = [
+    Message(role="system", content="You are a helpful assistant."),
+    Message(role="user", content="Tell me a joke.")
+]
+response = await provider.generate(messages)
+print(response.content)
+```
+
+### Advanced Memory Management
+
+#### Vector Memory with Semantic Search
+
+```python
+from memory import VectorMemory, SimpleEmbedder
+from i_core import Message, OpenAIProvider
+
+# Initialize embedder and provider
+embedder = SimpleEmbedder(api_key="your-api-key")
+provider = OpenAIProvider()
+provider.initialize(ProviderConfig(
+    api_key="your-api-key",
+    model="gpt-4"
+))
+
+# Create vector memory
+memory = VectorMemory(
+    provider=provider,
+    embedder=embedder,
+    system_prompt="You are a helpful assistant."
+)
+
+# Add messages
+memory.add_message(Message(role="user", content="What is machine learning?"))
+memory.add_message(Message(role="assistant", content="Machine learning is a branch of AI..."))
+memory.add_message(Message(role="user", content="How does neural network work?"))
+memory.add_message(Message(role="assistant", content="Neural networks are composed of layers..."))
+
+# Search for similar messages
+similar_messages = memory.search_similar("Tell me about deep learning", top_k=2)
+for entry, score in similar_messages:
+    print(f"Score: {score:.2f} - {entry.message.content[:50]}...")
+```
+
+### Working with Prompt Templates
+
+```python
+from models import TemplateLibrary
+
+# Initialize template library with built-in templates
+templates = TemplateLibrary()
+
+# List available templates
+available_templates = templates.list_templates()
+for template in available_templates:
+    print(f"{template['name']}: {template['description']}")
+
+# Format a template with variables
+code_prompt = templates.format_template(
+    "code_assistant", 
+    languages="Python, TypeScript", 
+    task_type="debugging and optimization"
+)
+print(code_prompt)
+
+# Use chain of thought template
+cot_prompt = templates.format_template(
+    "chain_of_thought",
+    question="How would you implement a balanced binary search tree in Python?"
+)
+print(cot_prompt)
+```
+
+### TypeScript Utilities
+
+```python
+from s_utils import ts_interface_to_pydantic, TSSchemaValidator, ts_to_openapi_schema
+
+# Convert TypeScript interface to Pydantic model
+ts_interface = """
+interface User {
+    id: number;
+    name: string;
+    email?: string;
+    roles: string[];
+}
+"""
+
+# Generate Pydantic model
+pydantic_code = ts_interface_to_pydantic(ts_interface)
+print(pydantic_code)
+
+# Validate object against TypeScript schema
+validator = TSSchemaValidator(ts_interface)
+is_valid, errors = validator.validate({
+    "id": 1,
+    "name": "John Doe",
+    "roles": ["admin", "user"]
+})
+print(f"Valid: {is_valid}, Errors: {errors}")
+
+# Convert to OpenAPI schema
+openapi_schema = ts_to_openapi_schema(ts_interface)
+print(openapi_schema)
+```
+
+## 👥 Collaboration Workflow
+
+1. Review the Strategist AI's plans to understand priorities
+2. Collaborate with Engineer AI to implement, test, and document features
+3. Perform code reviews focusing on clarity, modularity, and performance
+4. Keep documentation current to ease onboarding and maintenance
+
+## 📝 Documentation
+
+For more detailed documentation, refer to the docstrings in the code and the `.github/copilot-instructions.md` file.
+
+## 📃 License
+
+[License information]
+
+---
+
+Spectra-Core - Building the intelligent foundation for Spectra's AI ecosystem.
